@@ -222,4 +222,7 @@ A unit test runs the same job again after its write. The drill goes further: it 
   - If a job is delivered twice and the copies overlap by milliseconds, the late copy can log a false "retry budget used up". The data is not affected.
 - **Priorities.** Data safety and queue recovery came first. The page is minimal, and login, alerting and a second database were left out.
 
-**Time spent:** about 50 minutes of AI working time from the first command to the first packaged zip, about 10 minutes for the live check once a key was available, about an hour and a half for a code review and the fixes that came out of it, about 15 minutes for the live failure checks, and about 20 minutes for the soak test.
+**Time spent:** about 7 hours and 20 minutes in total.
+
+- **My own time, about 4 hours:** reading the task, setting up WSL and the API key, testing the page and the commands by hand, reading the code and these documents, and preparing the demo.
+- **AI working time, about 3 hours and 20 minutes:** about 50 minutes from the first command to the first packaged zip, about 10 minutes for the live check once a key was available, about an hour and a half for a code review and the fixes that came out of it, about 15 minutes for the live failure checks, about 20 minutes for the soak test, and about 15 minutes for two more review fixes.
