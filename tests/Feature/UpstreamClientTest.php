@@ -69,6 +69,26 @@ class UpstreamClientTest extends TestCase
         $this->assertGreaterThanOrEqual(120_000, app(AccountGate::class)->pausedForMs($profile->account_id));
     }
 
+    /** strtotime() would read each of these as a time; "-5" used to pause the account for an hour. */
+    #[TestWith(['-5'])]
+    #[TestWith(['+1 week'])]
+    #[TestWith(['tomorrow'])]
+    #[TestWith(['1.5'])]
+    #[TestWith(['Mon, 30 Feb 2026 10:00:00 GMT'])]
+    public function test_a_malformed_retry_after_is_treated_as_absent(string $header): void
+    {
+        Http::fake(['*' => Http::response('', 429, ['Retry-After' => $header])]);
+        $profile = $this->profile();
+
+        $this->attempt($profile);
+
+        $base = (int) (config('refresh.account.pause_base_seconds') * 1000);
+        $paused = app(AccountGate::class)->pausedForMs($profile->account_id);
+        $this->assertGreaterThan(0, $paused, 'a 429 still pauses the account');
+        $this->assertLessThanOrEqual($base, $paused, 'with the first random pause, not a time read from the header');
+        $this->assertSame('rate_limited', $profile->fresh()->last_failure_kind);
+    }
+
     public function test_a_408_is_retried_like_a_server_error(): void
     {
         Http::fake(['*' => Http::response('', 408)]);

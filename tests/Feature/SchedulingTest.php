@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Jobs\RefreshProfile;
+use App\Models\Account;
 use App\Models\Profile;
 use App\Refresh\AccountGate;
 use App\Refresh\ProfileStore;
@@ -78,5 +79,17 @@ class SchedulingTest extends TestCase
 
         $this->assertSame($a->id, $b->id);
         $this->assertNull($a->likes, 'never fetched is not the same as zero likes');
+    }
+
+    public function test_a_profile_keeps_its_first_account_and_no_empty_account_is_created(): void
+    {
+        $first = app(ProfileStore::class)->register('acme', 'creator');
+
+        $this->artisan('profile:fetch', ['profile' => 'creator', '--account' => 'other', '--queue' => true])
+            ->expectsOutputToContain('already belongs to account "acme"')
+            ->assertSuccessful();
+
+        $this->assertSame($first->account_id, Profile::where('username', 'creator')->sole()->account_id);
+        $this->assertSame(['acme'], Account::pluck('name')->all());
     }
 }

@@ -47,7 +47,7 @@ Found by the review of the AI's own finished work:
 
 - **Live failures beyond the four above.** The provider's real 5xx, cut-off or oversized responses and its 402 (no credits) have not been seen; those paths ran against local responses only. The four live cases went through the HTTP client, not through a queue job, so the pause and retry that follow them were not watched on the live provider.
 - The provider's other hosts. Its documentation names more than one; only `api.fansapi.com` was used.
-- The review findings listed as not fixed in the README. They were found by reading the code and were not reproduced, except the `Retry-After: -5` case, which was.
+- The review findings listed as not fixed in the README. They were found by reading the code and were not reproduced. Two others were reproduced and then fixed, each with a test that fails on the old code: a malformed `Retry-After` such as `-5`, and `profile:fetch --account` creating an empty account for a username that already existed.
 - That the lower admission limit is enough in production. The requeue measurements used a local stub and at most 240 jobs.
 - Memory over hours, or with more than 3 workers. The soak test ran for 130 seconds.
 - MySQL or PostgreSQL, Redis Cluster or failover, several servers, a power loss, and any load near 50 million jobs a day.

@@ -2,6 +2,8 @@
 
 namespace App\Upstream;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Client\Response;
@@ -83,17 +85,26 @@ class ProfileClient
         return new UpstreamFailure($kind, "upstream returned HTTP {$status}", $status, $this->retryAfter($response));
     }
 
-    /** Retry-After may be seconds or an HTTP date. Anything unusable is treated as absent. */
+    /**
+     * Retry-After may be whole seconds or an HTTP date. Anything else is treated as absent. The date is parsed
+     * against the HTTP formats only: strtotime() reads "-5" or "tomorrow" as a time and would pause the account.
+     */
     private function retryAfter(Response $response): ?int
     {
-        $value = $response->header('Retry-After');
+        $value = trim($response->header('Retry-After'));
 
         if (ctype_digit($value)) {
             return (int) $value;
         }
 
-        $time = $value === '' ? false : strtotime($value);
+        foreach (['D, d M Y H:i:s \\G\\M\\T', 'l, d-M-y H:i:s \\G\\M\\T'] as $format) {
+            $date = DateTimeImmutable::createFromFormat('!'.$format, $value, new DateTimeZone('UTC'));
 
-        return $time === false ? null : max(0, $time - now()->getTimestamp());
+            if ($date !== false && DateTimeImmutable::getLastErrors() === false) {
+                return max(0, $date->getTimestamp() - now()->getTimestamp());
+            }
+        }
+
+        return null;
     }
 }

@@ -99,6 +99,7 @@ The queue delay has a second cause. All accounts share one queue, and a rate-lim
 A refresh gets at most 6 upstream calls and one hour in the queue. After that it fails and keeps its data.
 
 - **A profile that keeps failing is tried less often.** The wait before it can be queued again starts at 60 to 90 minutes and doubles with each failed refresh in a row. A 404 stops doubling at about a week, so a deleted profile costs one call a week and not one an hour. The live provider charges a credit for each 404 (`evidence/09`). Every other failure stops at the profile's normal 24 or 72 hours, so recovery after an upstream incident is not delayed. A success resets it.
+- **Only a real `Retry-After` is believed.** The header must be whole seconds or an HTTP date. Anything else, such as `-5` or `tomorrow`, is treated as absent, so the account gets the normal short random pause. Before this, `-5` was read as a time and paused the account for up to an hour.
 - **A long rate limit is not a failure.** If an account is paused for longer than a job may wait, the job ends, the profile becomes due when the pause is over, and nothing is counted against it. Before this, a limit of an hour failed every waiting job of that account without a single upstream call.
 
 **Isolation** ([AccountGate.php](app/Refresh/AccountGate.php))
@@ -214,10 +215,9 @@ A unit test runs the same job again after its write. The drill goes further: it 
 - **A 403 pauses the whole account.** If the provider also uses 403 for single private profiles, that is too broad.
 - **No alerts are wired up.** The logs and Horizon hold the data, but nothing pages anyone yet. The age of the oldest waiting job is measured only by the workload drill.
 - **Found in review and not fixed:**
-  - A malformed `Retry-After` such as `-5` is read as a time and pauses the account for up to an hour.
   - The provider marks cached answers in `_meta`; the adapter asks for fresh data but does not check that mark.
   - With the live provider the revision is this server's clock, so a clock that jumps back makes fresh answers look stale until it catches up.
-  - A profile belongs to the first account that registered it; `--account` is ignored for a username that already exists.
+  - A profile belongs to the first account that registered it. `profile:fetch --account` for a username that already exists prints a warning and uses the existing owner; moving a profile to another account is not supported.
   - Profiles added together stay due together, because `next_refresh_at` has no random spread.
   - If a job is delivered twice and the copies overlap by milliseconds, the late copy can log a false "retry budget used up". The data is not affected.
 - **Priorities.** Data safety and queue recovery came first. The page is minimal, and login, alerting and a second database were left out.

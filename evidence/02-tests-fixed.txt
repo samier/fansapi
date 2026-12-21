@@ -3,10 +3,10 @@ PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.4.29
 Configuration: /srv/zip/profile-refresh/phpunit.xml
 
-................................................................. 65 / 75 ( 86%)
-..........                                                        75 / 75 (100%)
+................................................................. 65 / 81 ( 80%)
+................                                                  81 / 81 (100%)
 
-Time: 00:03.495, Memory: 62.50 MB
+Time: 00:03.248, Memory: 62.50 MB
 
 Concurrent Writes (Tests\Feature\ConcurrentWrites)
  ✔ Eight processes create one profile one claim and keep the newest revision
@@ -91,6 +91,7 @@ Scheduling (Tests\Feature\Scheduling)
  ✔ Pending work is not scheduled twice
  ✔ A huge or paused account gets bounded room in the queue
  ✔ Registering the same profile twice creates one row
+ ✔ A profile keeps its first account and no empty account is created
 
 Upstream Client (Tests\Feature\UpstreamClient)
  ✔ An error response with a cut off body is classified by its status with data set #0
@@ -98,7 +99,12 @@ Upstream Client (Tests\Feature\UpstreamClient)
  ✔ An error response with a cut off body is classified by its status with data set #2
  ✔ The response sink stops at its limit
  ✔ Retry after given as a date is respected
+ ✔ A malformed retry after is treated as absent with data set #0
+ ✔ A malformed retry after is treated as absent with data set #1
+ ✔ A malformed retry after is treated as absent with data set #2
+ ✔ A malformed retry after is treated as absent with data set #3
+ ✔ A malformed retry after is treated as absent with data set #4
  ✔ A 408 is retried like a server error
  ✔ A rejected key fails the profile and pauses the whole account
 
-OK (75 tests, 425 assertions)
+OK (81 tests, 449 assertions)

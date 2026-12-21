@@ -25,6 +25,10 @@ class ProfileFetch extends Command
             return self::FAILURE;
         }
 
+        if ($profile->account->name !== $this->option('account')) {
+            $this->warn("{$profile->username} already belongs to account \"{$profile->account->name}\"; --account was ignored.");
+        }
+
         if ($this->option('queue')) {
             $this->info($dispatcher->request($profile) ? 'Queued.' : 'A refresh is already pending.');
 

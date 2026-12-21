@@ -23,6 +23,12 @@ class ProfileStore
         $username = self::normalise($usernameOrUrl);
         $now = now();
 
+        // A username has one owner. Asking for it under another account returns the existing profile and must not
+        // leave an empty account behind.
+        if ($existing = Profile::where('username', $username)->first()) {
+            return $existing;
+        }
+
         Account::query()->insertOrIgnore(['name' => $account, 'created_at' => $now, 'updated_at' => $now]);
         Profile::query()->insertOrIgnore([
             'account_id' => Account::where('name', $account)->value('id'),
