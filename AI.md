@@ -19,6 +19,7 @@ This submission was written with Claude Code (Claude Opus 5.5, and Claude Fable 
 - The finished code was reviewed twice: once by the AI that wrote it, with everything it could run, and once by a second AI agent that only read the code and had not seen the first review. Each finding below was reproduced before it was fixed and run again afterwards.
 - The tests were tested. In a throwaway copy, 37 pieces of logic were broken one at a time (revision check removed, retry limit removed, size limit removed, and so on). The first run of this check, on 31 of them, found that 13 went unnoticed by the 50 tests of that time. After 25 more tests, all 37 are caught.
 - The real `madison420ivy` profile was fetched three times through OnlyFansAPI at `https://api.fansapi.com/api`: once directly and twice through Redis and a Horizon worker, the last time after the review fixes. Each stored the data with a higher revision and a slightly higher like count, and the key did not appear in the logs (`evidence/07`).
+- By hand in a browser, not by the AI (its environment blocks onlyfans.com): on 2026-12-21 the profile page on onlyfans.com showed 617.5K likes, 723 photos and 209 videos. The stored values were 617,446, 723 and 209, so `favoritedCount` is the number the site shows as likes.
 - A soak test of 5,000 refreshes through Redis and 3 Horizon workers against the local stub: all 5,000 were refreshed in 130 seconds, the workers were replaced once after 1,000 jobs each, and the highest memory any worker ever had was 60.5 MB, with five 50 MB responses in the run (`evidence/10-soak.txt`).
 - Four failure cases were sent to the live provider and through this project's HTTP client: a profile that does not exist, a wrong key, a timeout, and the rate limit (75 free cached calls in 5 seconds on the 60-a-minute plan). They came back as 404, 401, no answer and 429, and were classified as permanent, account blocked, timeout and rate limited. The 429 carried `Retry-After`, which the provider's documentation does not mention, and the client used it (`evidence/09`).
 
@@ -45,7 +46,6 @@ Found by the review of the AI's own finished work:
 ## Not verified
 
 - **Live failures beyond the four above.** The provider's real 5xx, cut-off or oversized responses and its 402 (no credits) have not been seen; those paths ran against local responses only. The four live cases went through the HTTP client, not through a queue job, so the pause and retry that follow them were not watched on the live provider.
-- That `favoritedCount` is the number the site shows as likes. The documentation gives the field but does not define it, and the AI's environment blocks onlyfans.com, so the stored 617,446 was not compared with the page.
 - The provider's other hosts. Its documentation names more than one; only `api.fansapi.com` was used.
 - The review findings listed as not fixed in the README. They were found by reading the code and were not reproduced, except the `Retry-After: -5` case, which was.
 - That the lower admission limit is enough in production. The requeue measurements used a local stub and at most 240 jobs.

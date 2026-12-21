@@ -5,7 +5,7 @@
  * A test in tests/Feature/RetryAndIsolationTest.php fails if somebody breaks that order in these defaults.
  */
 return [
-    // "generic" = the exercise's two response formats. "onlyfansapi" = the documented third-party provider.
+    // "generic" = the exercise's two response formats. "onlyfansapi" = FansAPI, the provider this task is for.
     'driver' => env('UPSTREAM_DRIVER', 'onlyfansapi'),
     'url' => rtrim((string) env('UPSTREAM_URL', 'https://api.fansapi.com/api'), '/'),
     'key' => env('UPSTREAM_API_KEY'),

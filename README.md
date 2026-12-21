@@ -2,7 +2,7 @@
 
 A small Laravel 13 service that fetches OnlyFans profiles through Horizon workers. It includes a replay of an upstream incident, the fix, and the evidence for both.
 
-**Status of the main goal:** the real `madison420ivy` profile was fetched, validated and stored on 2026-12-21, once directly and twice through a Horizon worker: 617,446 likes at the last run, 184 posts, 723 photos, 209 videos, peak memory 38.5 MB (`evidence/07-live-fetch.txt`). You need your own API key to repeat it; see [Fetch the real profile](#fetch-the-real-profile).
+**Status of the main goal:** the real `madison420ivy` profile was fetched, validated and stored on 2026-12-21, once directly and twice through a Horizon worker: 617,446 likes at the last run, 184 posts, 723 photos, 209 videos, peak memory 38.5 MB (`evidence/07-live-fetch.txt`). The profile page on onlyfans.com showed 617.5K likes, 723 photos and 209 videos the same day. You need your own API key to repeat it; see [Fetch the real profile](#fetch-the-real-profile).
 
 ## Setup
 
@@ -28,7 +28,7 @@ php artisan serve                # http://localhost:8000 and /horizon
 
 ### Fetch the real profile
 
-OnlyFans has no public API, and its web API expects signed requests that are meant to keep bots out. I did not try to get around that. The service uses [OnlyFansAPI](https://docs.onlyfansapi.com/api-reference/public-profiles/get-profile-details), a paid third party with a documented profile endpoint.
+This is a test task for FansAPI, so the service fetches profiles through FansAPI's documented profile endpoint ([OnlyFansAPI docs](https://docs.onlyfansapi.com/api-reference/public-profiles/get-profile-details)). OnlyFans itself has no public API, and its web API expects signed requests that are meant to keep bots out. I did not try to get around that.
 
 1. Put your key in `.env` as `UPSTREAM_API_KEY`.
 2. Run `php artisan profile:fetch onlyfans.com/madison420ivy`.
@@ -76,6 +76,7 @@ The queue delay has a second cause. All accounts share one queue, and a rate-lim
 
 - Both formats are accepted. `likes` must be a JSON integer of zero or more. A numeric string such as `"121000"` is rejected, because an unannounced type change deserves a look.
 - A missing optional field keeps its stored value. An explicit null clears it.
+- Of the 35 fields in the provider's profile response used by the tests ([onlyfansapi-profile.json](tests/Fixtures/onlyfansapi-profile.json)), 30 are stored: the main ones in their own columns and the other public ones as JSON in `details`. Five are left out on purpose: three that depend on who is asking (`canLookStory`, `subscribedBy`, `view`) and the provider's two guesses (`ofapi_gender`, `ofapi_gender_confidence`).
 - The revision check is part of the `UPDATE` statement, so two racing workers cannot both pass it. A unique index on `username` prevents duplicate profiles.
 - `last_attempt_at`, `last_success_at` and `last_failure_*` are separate columns. Only a valid response at the current or a newer revision moves `last_success_at`.
 - OnlyFansAPI sends no revision, so the adapter uses the time the request started, in milliseconds. That orders our own requests correctly as long as the workers' clocks agree. It cannot detect the provider serving old data, so the adapter also asks for `fresh=true`.
