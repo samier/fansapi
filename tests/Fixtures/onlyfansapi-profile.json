@@ -1,0 +1,19 @@
+{
+  "data": {
+    "view": "s", "avatar": "https://cdn.example.test/avatar.jpg",
+    "avatarThumbs": {"c50": "https://cdn.example.test/a50.jpg", "c144": "https://cdn.example.test/a144.jpg"},
+    "header": "https://cdn.example.test/header.jpg", "headerSize": {"width": 1500, "height": 500},
+    "id": 123456, "name": "FIXTURE - not real data", "username": "madison420ivy",
+    "canLookStory": true, "isVerified": true, "subscribePrice": 9.99, "subscribedBy": false,
+    "joinDate": "2020-01-02T03:04:05+00:00", "about": "Placeholder text <b>with markup</b>", "website": "https://example.test",
+    "wishlist": null, "location": null, "postsCount": 321, "archivedPostsCount": 4, "photosCount": 300, "videosCount": 21,
+    "audiosCount": 0, "mediasCount": 321, "lastSeen": "2026-01-01T10:00:00+00:00",
+    "favoritesCount": 7, "favoritedCount": 123456, "subscribersCount": null, "tipsEnabled": true, "tipsMin": 5, "tipsMax": 200,
+    "hasStories": false, "hasStream": false, "isPerformer": true, "ofapi_gender": "x", "ofapi_gender_confidence": 0.5
+  },
+  "_meta": {
+    "_credits": {"used": 1, "balance": 99, "note": "fixture"},
+    "_cache": {"is_cached": false, "note": "fixture"},
+    "_rate_limits": {"limit_minute": 60, "remaining_minute": 59}
+  }
+}

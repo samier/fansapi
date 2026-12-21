@@ -1,0 +1,44 @@
+{
+    "handler": "fixed",
+    "workers": 3,
+    "left_in_queue": 0,
+    "duration_s": 19.3,
+    "busy": {
+        "jobs": 40,
+        "claimed_successes": 40,
+        "valid_refreshes": 40,
+        "kept_last_valid_data": 0,
+        "corrupted": 0,
+        "upstream_calls": 44,
+        "http_statuses": {
+            "429": 4,
+            "200": 40
+        },
+        "calls_per_valid_refresh": 1.1,
+        "median_s_to_valid_data": 12.575,
+        "max_s_to_valid_data": 18.36,
+        "oldest_ready_job_s": 13.9,
+        "oldest_parked_job_s": 18.1
+    },
+    "quiet": {
+        "jobs": 12,
+        "claimed_successes": 11,
+        "valid_refreshes": 11,
+        "kept_last_valid_data": 1,
+        "corrupted": 0,
+        "upstream_calls": 13,
+        "http_statuses": {
+            "200": 12,
+            "500": 1
+        },
+        "calls_per_valid_refresh": 1.18,
+        "median_s_to_valid_data": 1.26,
+        "max_s_to_valid_data": 2.46,
+        "oldest_ready_job_s": 3.8,
+        "oldest_parked_job_s": 3.5
+    }
+}
+worker memory after the fixed run (KB):
+  637 61712 /usr/bin/php84 artisan horizon:work redis --name
+  638 61668 /usr/bin/php84 artisan horizon:work redis --name
+  639 61520 /usr/bin/php84 artisan horizon:work redis --name

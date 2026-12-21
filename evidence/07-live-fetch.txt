@@ -1,0 +1,55 @@
+Live fetch of onlyfans.com/madison420ivy through OnlyFansAPI, 2026-12-21 (UTC).
+
+Settings: UPSTREAM_DRIVER=onlyfansapi, UPSTREAM_URL=https://api.fansapi.com/api, UPSTREAM_API_KEY set in .env (not shown).
+Three upstream calls were made in total, one per run below. All asked for fresh=true.
+The command output is trimmed: the profile text ("about"), image URLs and the details object were stored but are left out here.
+The two log lines are copied whole from storage/logs/refresh.log.
+
+
+== 1. Direct run:  php artisan profile:fetch onlyfans.com/madison420ivy
+
+Peak memory: 36.5 MB
+Result: refreshed
+    "username": "madison420ivy",
+    "likes": 617442,
+    "revision": 1797845565230,
+    "upstream_id": 5140520,
+    "name": "Madison Ivy",
+    "posts_count": 184,
+    "photos_count": 723,
+    "videos_count": 209,
+    "subscribers_count": null,
+    "subscribe_price": 0,
+    "is_verified": true,
+    "joined_at": "2018-11-11T00:00:00.000000Z",
+    "last_seen_at": null,
+    "last_attempt_at": "2026-12-21T09:32:45.000000Z",
+    "last_attempt_outcome": "refreshed",
+    "last_success_at": "2026-12-21T09:32:47.000000Z",
+    "last_failure_at": null,
+    "last_failure_kind": null,
+    "consecutive_failures": 0,
+    "next_refresh_at": "2026-12-22T09:32:47.000000Z",
+
+{"message":"refresh.refreshed","context":{"cycle":"957aae61-6f72-4354-9141-d8126add7b66","profile_id":1,"account":"default","username":"madison420ivy","upstream_call":1,"duration_ms":1854,"likes_received":617442,"revision_received":1797845565230,"peak_memory_mb":36.5,"pid":130},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-21T09:32:47.091381+00:00","extra":{}}
+
+
+== 2. Through Redis and a Horizon worker, seven minutes later:  php artisan profile:fetch onlyfans.com/madison420ivy --queue
+
+Queued.
+
+{"message":"refresh.refreshed","context":{"job_id":"1addc784-662a-4360-84ac-cae5bece4c77","queue_attempt":1,"age_ms":225,"cycle":"c357ee0e-a2ea-4957-9fb6-24ab5090e0a3","profile_id":1,"account":"default","username":"madison420ivy","upstream_call":1,"duration_ms":1756,"likes_before":617442,"likes_received":617443,"revision_before":1797845565230,"revision_received":1797846007109,"peak_memory_mb":38.5,"pid":186},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-21T09:40:08.874882+00:00","extra":{}}
+
+The second run stored 617,443 likes, one more than the first, with a higher revision. One profile row existed before and after.
+
+
+== 3. After the review fixes (cut-off responses, failure cooldown, long rate limits), same command with --queue
+
+{"message":"refresh.refreshed","context":{"job_id":"c768a82f-9e09-461f-8c10-064f2e4ddb93","queue_attempt":1,"age_ms":370,"cycle":"5b68fad2-3979-471c-b16e-9ac1db3a5b5e","profile_id":1,"account":"default","username":"madison420ivy","upstream_call":1,"duration_ms":1962,"likes_before":617443,"likes_received":617446,"revision_before":1797846007109,"revision_received":1797850737126,"peak_memory_mb":36.5,"pid":32},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-21T10:58:59.135860+00:00","extra":{}}
+
+Three upstream calls in total across the three runs.
+
+
+== Key not written to logs
+
+grep for the key in storage/logs/*.log after each run: 0 matches.

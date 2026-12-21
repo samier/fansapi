@@ -1,0 +1,23 @@
+Requeue traffic when one account has more waiting jobs than its 2 slots can take. 2026-12-21, 3 Horizon workers.
+Summaries of separate runs of: STUB_BUSY_MS=<ms> php artisan workload:run fixed --busy-jobs=<n> --quiet-jobs=6 --limit-for=0
+(no rate limit; every requeue here is "refresh.account_busy", counted in the log). Output trimmed to the lines below.
+
+
+== A. How deep the account's backlog is (upstream takes 500 ms)
+
+jobs waiting   busy calls   requeues   requeues per call   quiet account: median / longest
+     40            40          172           4.3               0.74 s / 2.48 s
+    120           120         1084           9.0               0.70 s / 2.84 s
+    240           206         2819          13.7               2.42 s / 6.14 s     (run stopped by its 60 s limit, 34 jobs left)
+
+The deeper the backlog, the more often each job bounces, and at 240 the other account starts to wait.
+This is why the scheduler's admission limit (ACCOUNT_MAX_PENDING) was lowered from 500 to 100.
+
+
+== B. A rejected change: making the requeue delay grow with the number of bounces (upstream takes 50 ms, 300 jobs)
+
+requeue delay                 requeues   upstream calls   run took
+1-3 s (kept)                     602          311           19.0 s
+grows to 10 s (rejected)         601          311           30.8 s
+
+The longer delay did not lower the number of requeues and made the account drain 60% slower, so it was removed.

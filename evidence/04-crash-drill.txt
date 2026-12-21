@@ -1,0 +1,16 @@
+== worker processes before
+293 294 295 
+Queued.
+== 3s later: data is committed, but the job is still reserved (never acknowledged)
+{"username":"crash01","likes":121001,"revision":11,"last_attempt_outcome":"refreshed","last_failure_kind":null,"refresh_calls":1,"last_success_at":"2026-12-21 10:54:40"}
+reserved jobs: 1
+== worker processes after the kill (Horizon replaced one)
+294 295 314 
+== waiting for retry_after (12s) to pass
+{"username":"crash01","likes":121001,"revision":11,"last_attempt_outcome":"refreshed","last_failure_kind":null,"refresh_calls":1,"last_success_at":"2026-12-21 10:54:40"}
+reserved jobs: 0
+== upstream saw this many requests for crash01
+1
+== log
+{"message":"refresh.refreshed","context":{"job_id":"ea924807-20ba-479d-9d2d-dfe83025e1b3","queue_attempt":1,"age_ms":928,"cycle":"bdfde837-a710-4370-a150-6bbecd35e9b3","profile_id":1,"account":"default","username":"crash01","upstream_call":1,"duration_ms":109,"likes_received":121001,"revision_received":11,"peak_memory_mb":38.5,"pid":293},"level":200,"level_name":"INFO","channel":"workload","datetime":"2026-12-21T10:54:40.533290+00:00","extra":{}}
+{"message":"refresh.superseded","context":{"job_id":"ea924807-20ba-479d-9d2d-dfe83025e1b3","queue_attempt":2,"age_ms":12856,"cycle":"bdfde837-a710-4370-a150-6bbecd35e9b3","profile_id":1,"pid":314},"level":200,"level_name":"INFO","channel":"workload","datetime":"2026-12-21T10:54:52.300401+00:00","extra":{}}

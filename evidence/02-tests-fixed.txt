@@ -1,0 +1,104 @@
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /srv/zip/profile-refresh/phpunit.xml
+
+................................................................. 65 / 75 ( 86%)
+..........                                                        75 / 75 (100%)
+
+Time: 00:03.495, Memory: 62.50 MB
+
+Concurrent Writes (Tests\Feature\ConcurrentWrites)
+ ✔ Eight processes create one profile one claim and keep the newest revision
+
+Failure Handling (Tests\Feature\FailureHandling)
+ ✔ A profile that keeps failing permanently is tried less and less often
+ ✔ Other failures never wait longer than the normal refresh interval with data set #0
+ ✔ Other failures never wait longer than the normal refresh interval with data set #1
+ ✔ A success ends the run of failed cycles
+ ✔ The delay between retries of one job is random and bounded
+ ✔ The call budget is enforced by the database even if no failure was recorded
+ ✔ A failure reported late does not touch a newer cycle
+ ✔ A profile is not left pending when the job cannot be pushed
+ ✔ An account gets all its slots back after its first success
+ ✔ A job that finds every slot taken goes back briefly without calling upstream
+
+Incident Contract (Tests\Feature\IncidentContract)
+ ✔ Old format is accepted
+ ✔ New nested format is accepted
+ ✔ Explicit zero is valid
+ ✔ A bad response keeps the last valid data with data set "429 without Retry-After"
+ ✔ A bad response keeps the last valid data with data set "500 with empty body"
+ ✔ A bad response keeps the last valid data with data set "HTTP 404"
+ ✔ A bad response keeps the last valid data with data set "HTTP 401"
+ ✔ A bad response keeps the last valid data with data set "200 with empty body"
+ ✔ A bad response keeps the last valid data with data set "200 with HTML"
+ ✔ A bad response keeps the last valid data with data set "JSON null"
+ ✔ A bad response keeps the last valid data with data set "JSON list"
+ ✔ A bad response keeps the last valid data with data set "missing likes"
+ ✔ A bad response keeps the last valid data with data set "null likes"
+ ✔ A bad response keeps the last valid data with data set "negative likes"
+ ✔ A bad response keeps the last valid data with data set "text likes"
+ ✔ A bad response keeps the last valid data with data set "numeric string likes"
+ ✔ A bad response keeps the last valid data with data set "fractional likes"
+ ✔ A bad response keeps the last valid data with data set "boolean likes"
+ ✔ A bad response keeps the last valid data with data set "likes too big for an integer"
+ ✔ A bad response keeps the last valid data with data set "conflicting likes"
+ ✔ A bad response keeps the last valid data with data set "profile is not an object"
+ ✔ A bad response keeps the last valid data with data set "missing revision"
+ ✔ A bad response keeps the last valid data with data set "another profile"
+ ✔ A timeout keeps the last valid data
+ ✔ An older response arriving last does not overwrite newer data
+
+Live Provider (Tests\Feature\LiveProvider)
+ ✔ The command fetches and stores the full profile
+ ✔ Missing likes or username is rejected
+ ✔ Absent optional fields keep their stored values
+ ✔ An unexpected error does not leave the profile marked as pending
+ ✔ A missing key fails before any request
+
+Page (Tests\Feature\Page)
+ ✔ Profiles can be listed searched and queued
+
+Queue Job (Tests\Feature\QueueJob)
+ ✔ A server error puts the job back with a delay and does not fail it
+ ✔ A permanent error fails the job and does not put it back
+ ✔ A refresh that worked neither fails nor goes back
+ ✔ The job has a deadline a timeout and tags
+ ✔ A job ended by the queue is recorded as a failure and keeps the data
+ ✔ The failed hook does not count an upstream failure twice or touch a success
+ ✔ A rate limit longer than the deadline postpones the work instead of failing it
+ ✔ A short pause still waits in the queue
+
+Retry And Isolation (Tests\Feature\RetryAndIsolation)
+ ✔ A rate limited account waits while another account continues and then recovers
+ ✔ The pause is random grows and is capped
+ ✔ Retry after is respected when upstream sends it
+ ✔ An account cannot hold every worker and probes alone after a limit
+ ✔ Server errors are retried up to the budget then fail without touching data
+ ✔ Permanent and invalid responses are not retried
+ ✔ Replay after the database write makes no call and changes nothing
+ ✔ A row damaged by the broken handler is repaired by the same revision
+ ✔ A second worker does not run the same cycle but takes over after a crash
+ ✔ A response overtaken while in flight is ignored
+ ✔ Logs identify the attempt and contain no secret
+ ✔ Timeouts are nested so redis never redelivers a live job
+
+Scheduling (Tests\Feature\Scheduling)
+ ✔ Refresh interval depends on likes with data set #0
+ ✔ Refresh interval depends on likes with data set #1
+ ✔ Refresh interval depends on likes with data set #2
+ ✔ Pending work is not scheduled twice
+ ✔ A huge or paused account gets bounded room in the queue
+ ✔ Registering the same profile twice creates one row
+
+Upstream Client (Tests\Feature\UpstreamClient)
+ ✔ An error response with a cut off body is classified by its status with data set #0
+ ✔ An error response with a cut off body is classified by its status with data set #1
+ ✔ An error response with a cut off body is classified by its status with data set #2
+ ✔ The response sink stops at its limit
+ ✔ Retry after given as a date is respected
+ ✔ A 408 is retried like a server error
+ ✔ A rejected key fails the profile and pauses the whole account
+
+OK (75 tests, 425 assertions)

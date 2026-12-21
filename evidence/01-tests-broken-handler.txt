@@ -1,0 +1,392 @@
+PHPUnit 12.5.50 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /srv/zip/profile-refresh/phpunit.xml
+
+.F.FFFFFFFFFFFFFFFFFFFFEF                                         25 / 25 (100%)
+
+Time: 00:01.924, Memory: 54.50 MB
+
+Incident Contract (Tests\Feature\IncidentContract)
+ ✔ Old format is accepted
+ ✘ New nested format is accepted
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 121000,
+   │ +    0 => 0,
+   │      1 => 11,
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:50
+   │
+ ✔ Explicit zero is valid
+ ✘ A bad response keeps the last valid data with data set "429 without Retry-After"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "500 with empty body"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "HTTP 404"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "HTTP 401"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "200 with empty body"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "200 with HTML"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "JSON null"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "JSON list"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 0,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "missing likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 0,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "null likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 0,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "negative likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => -1,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "text likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 0,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "numeric string likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 121000,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "fractional likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 1,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "boolean likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 1,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "likes too big for an integer"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 7766279631452241920,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "conflicting likes"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 5,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "profile is not an object"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 5,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "missing revision"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ +    0 => 121000,
+   │      1 => 10,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A bad response keeps the last valid data with data set "another profile"
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 120000,
+   │ -    1 => 10,
+   │ +    0 => 0,
+   │ +    1 => 12,
+   │      2 => 'Last valid name',
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:98
+   │
+ ✘ A timeout keeps the last valid data
+   │
+   │ Illuminate\Http\Client\ConnectionException: cURL error 28 for http://secret.test/?key=abc
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:107
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/Factory.php:357
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Collections/HigherOrderCollectionProxy.php:62
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Collections/HigherOrderCollectionProxy.php:62
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Collections/Arr.php:880
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Collections/Collection.php:857
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Collections/HigherOrderCollectionProxy.php:59
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1771
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1742
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1728
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/PrepareBodyMiddleware.php:49
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/Middleware.php:65
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/AuthMiddleware.php:100
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/RedirectMiddleware.php:88
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/Middleware.php:98
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/HandlerStack.php:89
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/Client.php:1565
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/Client.php:589
+   │ /srv/zip/profile-refresh/vendor/guzzlehttp/guzzle/src/Client.php:690
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1376
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1063
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Support/helpers.php:326
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:1057
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Http/Client/PendingRequest.php:854
+   │ /srv/zip/profile-refresh/app/Incident/BrokenRefreshProfile.php:29
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:42
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Container/Util.php:46
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:101
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:41
+   │ /srv/zip/profile-refresh/vendor/laravel/framework/src/Illuminate/Container/Container.php:811
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:29
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:110
+   │
+ ✘ An older response arriving last does not overwrite newer data
+   │
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │  Array &0 [
+   │ -    0 => 121000,
+   │ -    1 => 11,
+   │ +    0 => 120000,
+   │ +    1 => 10,
+   │  ]
+   │
+   │ /srv/zip/profile-refresh/tests/Feature/IncidentContractTest.php:125
+   │
+
+ERRORS!
+Tests: 25, Assertions: 26, Errors: 1, Failures: 22.

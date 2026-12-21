@@ -1,0 +1,80 @@
+Failure responses of the live provider (OnlyFansAPI at https://api.fansapi.com/api), 2026-12-21, free plan (60 requests a minute).
+
+Each case was sent twice: once with curl, to see the raw response, and once through this project's ProfileClient
+(app/Upstream/ProfileClient.php), to see how it is classified. ProfileClient was called directly, not through a queue
+job, with an in-memory cache, so no account in the running service was paused. Output is trimmed; the API key is not shown.
+Credit balance before: 89. After: 87.
+
+
+== 0. Baseline: two cached calls (no fresh=true)
+
+raw: HTTP 200
+header: x-rate-limit-limit-minute: 60
+header: x-rate-limit-remaining-minute: 59   (58 on the second call)
+_meta: {"_credits":{"used":0,"balance":89,"note":"Cache HIT. No credits debited"},"_cache":{"is_cached":true,...},"_rate_limits":{"limit_minute":60,"remaining_minute":59,...}}
+
+Cached calls are free and still count toward the per-minute limit.
+
+
+== 1. A profile that does not exist:  /profiles/zz-no-such-profile-qa-000111
+
+raw: HTTP 404
+top-level keys: error, message, description, onlyfans_response, suggestions
+error: "ONLYFANS_COM_ERROR"
+message: "User not found, or this account can't access their profile."
+onlyfans_response: {"status":404,"body":{"error":{"code":0,"message":"User not found"}}}
+our client: kind=permanent status=404 retryAfter=NULL msg="upstream returned HTTP 404" transient=false
+
+Both 404 calls were charged. The balance fell from 89 to 87 between the baseline and the burst in section 4, and these
+two were the only calls sent with a valid key in between.
+The message also covers blocked or restricted profiles; the provider says OnlyFans does not tell them which.
+
+
+== 2. Timeout: connect and response limits set to 0.05 s
+
+our client: kind=timeout status=NULL retryAfter=NULL msg="upstream did not answer in time" transient=true | 0.12s
+
+
+== 3. Wrong API key
+
+raw: HTTP 401
+top-level keys: error
+error: "Unauthorized. Go to https://app.onlyfansapi.com/api-keys to get your API key."
+our client: kind=account_blocked status=401 retryAfter=NULL msg="upstream returned HTTP 401" transient=false
+
+
+== 4. Rate limit: 75 cached calls, 10 at a time, sent in 5.3 s
+
+status counts:  56 x 200,  19 x 429
+
+one 429 response:
+header: retry-after: 22
+header: x-rate-limit-limit-minute: 60
+header: x-rate-limit-remaining-minute: 0
+top-level keys: error, message, description, retry_after, _meta
+error: "ENDPOINT_RATE_LIMIT"
+message: "Rate limit exceeded."
+description: "You have exceeded the per minute limit (60) for this endpoint. Please try again in 22 seconds."
+retry_after: 22
+_meta: {"_credits":{"used":0,"balance":87},...}
+
+Retry-After header present: 19 of 19 (values 21 and 22).
+Credits used: 0 in all 75 responses.
+
+While limited, the same request through our client (fresh=true):
+our client: kind=rate_limited status=429 retryAfter=20 msg="upstream returned HTTP 429" transient=true -> our pause would be 31.3s
+
+The pause is the provider's Retry-After (20 s) plus the random 0 to 15 s the code adds.
+
+
+== 5. Recovery: one cached call 65 s later
+
+raw: HTTP 200
+header: x-rate-limit-remaining-minute: 59
+credits: {"used":0,"balance":87,"note":"Cache HIT. No credits debited"}
+
+
+== Not covered
+
+A 5xx, a cut-off or oversized response and a 402 (no credits) cannot be produced on demand from the live provider.
+Those paths ran against local responses only (05).

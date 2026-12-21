@@ -1,0 +1,80 @@
+== 50 MB response, 512 KB limit
+Peak memory: 36.5 MB
+Not refreshed (failed): response is larger than the allowed size
+Stored data was left as it was.
+== same response with the limit off
+Peak memory: 138.5 MB
+== response slower than the 2s timeout
+Peak memory: 36.5 MB
+Not refreshed (failed): upstream did not answer in time
+Stored data was left as it was.
+
+real	0m2.479s
+user	0m0.356s
+sys	0m0.076s
+== a 500 whose body is cut off
+Peak memory: 36.5 MB
+Not refreshed (failed): upstream returned HTTP 500
+Stored data was left as it was.
+lines in any log that quote the upstream body: 0
+== provider adapter, documented shape, fixture data
+Peak memory: 36.5 MB
+Result: refreshed
+{
+    "id": 5,
+    "account_id": 1,
+    "username": "madison420ivy",
+    "likes": 123456,
+    "revision": 1797850509139,
+    "upstream_id": 123456,
+    "name": "FIXTURE - not real data",
+    "about": "Placeholder text <b>with markup</b>",
+    "avatar_url": "https://cdn.example.test/avatar.jpg",
+    "header_url": "https://cdn.example.test/header.jpg",
+    "location": null,
+    "website": "https://example.test",
+    "posts_count": 321,
+    "photos_count": 300,
+    "videos_count": 21,
+    "subscribers_count": null,
+    "subscribe_price": 9.99,
+    "is_verified": true,
+    "joined_at": "2020-01-02T03:04:05.000000Z",
+    "last_seen_at": "2026-01-01T10:00:00.000000Z",
+    "details": {
+        "avatarThumbs": {
+            "c50": "https://cdn.example.test/a50.jpg",
+            "c144": "https://cdn.example.test/a144.jpg"
+        },
+        "headerSize": {
+            "width": 1500,
+            "height": 500
+        },
+        "wishlist": null,
+        "archivedPostsCount": 4,
+        "audiosCount": 0,
+        "mediasCount": 321,
+        "favoritesCount": 7,
+        "tipsEnabled": true,
+        "tipsMin": 5,
+        "tipsMax": 200,
+        "hasStories": false,
+        "hasStream": false,
+        "isPerformer": true
+    },
+    "last_attempt_at": "2026-12-21T10:55:09.000000Z",
+    "last_attempt_outcome": "refreshed",
+    "last_success_at": "2026-12-21T10:55:09.000000Z",
+    "last_failure_at": null,
+    "last_failure_kind": null,
+    "last_failure_message": null,
+    "consecutive_failures": 0,
+    "next_refresh_at": "2026-12-22T10:55:09.000000Z",
+    "created_at": "2026-12-21T10:55:09.000000Z",
+    "updated_at": "2026-12-21T10:55:09.000000Z",
+    "failed_cycles": 0
+}
+== provider adapter, unknown profile
+Peak memory: 36.5 MB
+Not refreshed (failed): upstream returned HTTP 404
+Stored data was left as it was.
